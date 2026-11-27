@@ -1,0 +1,4 @@
+/target
+/dist
+*.zarr.zip
+*.tmp

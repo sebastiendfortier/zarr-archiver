@@ -1,0 +1,46 @@
+[package]
+name = "zarr-archiver"
+version = "0.2.0"
+edition = "2021"
+description = "Fast multi-threaded static CLI for archiving Zarr v2/v3 cubes into standard ZipStores"
+license = "LGPL-3.0-or-later"
+repository = "https://github.com/sebastiendfortier/zarr-archiver"
+homepage = "https://github.com/sebastiendfortier/zarr-archiver"
+keywords = ["zarr", "zip", "archive", "scientific-computing", "meteorology"]
+categories = ["command-line-utilities", "compression", "science"]
+
+[[bin]]
+name = "zarr-archiver"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+crc32fast = "1"
+rayon = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+walkdir = "2"
+zarrs = { version = "0.22", default-features = false, features = [
+    "blosc",
+    "bz2",
+    "crc32c",
+    "gzip",
+    "ndarray",
+    "sharding",
+    "transpose",
+    "zstd",
+] }
+zarrs_filesystem = "0.3"
+zarrs_storage = "0.4"
+zarrs_zip = "0.3"
+zip = { version = "2", default-features = false }
+
+[patch.crates-io]
+snappy_src = { path = "vendor/snappy_src" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
